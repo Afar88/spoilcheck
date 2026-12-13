@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# Secrets and local agent state (uagents writes keys/storage here)
+.env
+private_keys.json
+*_data.json
+agent*_data.json
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
