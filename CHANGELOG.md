@@ -15,4 +15,4 @@ All notable changes to Spoilcheck. Format: [Keep a Changelog](https://keepachang
 - Nebius Token Factory (open model, OpenAI-compatible) for parsing and guarded phrasing; regex fallback parser and template replies when no key is set.
 - ASI:One Interactive Cards: quick-answer form for missing facts and a final plan card with "Power is back" / "Start over" buttons; plain text always included.
 - Session memory per sender so follow-up answers update the plan.
-- CLI (`python -m spoilcheck.cli`), 70 pytest tests, one-page site, demo script and submission template.
+- CLI (`python -m spoilcheck.cli`), 71 pytest tests, one-page site, demo script and submission template.

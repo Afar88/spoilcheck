@@ -58,6 +58,6 @@ Point out:
 
 *On screen: README diagram, then `spoilcheck/guidance.py`, then the test run.*
 
-> "The AI never decides whether food is kept or thrown away. An open model on Nebius only reads the message into structured data. The decision is plain Python rules, tested with 70 automated tests. Every number comes from WHO, USDA FSIS, the UK Food Standards Agency or CDC, and each one is cited in the code. If the AI's wording ever changes a verdict or a time, or uses the word 'safe', we throw its wording away and send the template. Weather is live from Open-Meteo; if it's down, Spoilcheck assumes it's above 32 degrees and says so. It's built as a Fetch.ai uAgent with the chat protocol, so anyone can use it in ASI:One. Spoilcheck: power's out, what can you still eat?"
+> "The AI never decides whether food is kept or thrown away. An open model on Nebius only reads the message into structured data. The decision is plain Python rules, tested with 71 automated tests. Every number comes from WHO, USDA FSIS, the UK Food Standards Agency or CDC, and each one is cited in the code. If the AI's wording ever changes a verdict or a time, or uses the word 'safe', we throw its wording away and send the template. Weather is live from Open-Meteo; if it's down, Spoilcheck assumes it's above 32 degrees and says so. It's built as a Fetch.ai uAgent with the chat protocol, so anyone can use it in ASI:One. Spoilcheck: power's out, what can you still eat?"
 
 End on the site with the "Chat on ASI:One" button.
