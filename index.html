@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spoilcheck · Power's out. What can you still eat?</title>
+<meta name="description" content="Spoilcheck is an AI agent on ASI:One that sorts your food into EAT NOW, RE-BOIL, KEEP or THROW AWAY with deadlines during power cuts in hot weather.">
+<style>
+  :root {
+    --bg: #fbf6ee; --card: #ffffff; --ink: #2b211a; --muted: #6f6257; --line: #eadfce;
+    --accent: #c4501b; --accent-ink: #ffffff;
+    --throw: #c62828; --reboil: #e07b00; --eat: #b8860b; --keep: #2e7d32; --check: #4a5bbf;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+  header.hero { padding: 56px 0 40px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .02em; color: var(--muted); }
+  .bulb { width: 34px; height: 34px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; color: #ffd27a; font-size: 18px; }
+  h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); line-height: 1.08; margin: 18px 0 14px; }
+  .lede { font-size: 1.15rem; color: var(--muted); max-width: 640px; }
+  .cta { display: inline-block; margin-top: 22px; background: var(--accent); color: var(--accent-ink); padding: 14px 22px; border-radius: 12px; font-weight: 700; text-decoration: none; }
+  .cta:hover { filter: brightness(1.06); }
+  .cta-note { display: block; margin-top: 10px; font-size: .9rem; color: var(--muted); }
+  section { padding: 34px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 1.55rem; margin: 0 0 14px; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+  .step-n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 8px; }
+  .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chip { font-size: .8rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; color: #fff; }
+  .t { background: var(--throw); } .r { background: var(--reboil); } .e { background: var(--eat); } .k { background: var(--keep); } .c { background: var(--check); }
+  .scenario { margin-bottom: 18px; }
+  .msg { background: #f3e8d8; border-radius: 14px 14px 14px 4px; padding: 12px 14px; font-style: italic; margin: 8px 0 12px; }
+  .verdicts { list-style: none; padding: 0; margin: 0; }
+  .verdicts li { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+  .verdicts li:last-child { border-bottom: 0; }
+  .verdicts .chip { white-space: nowrap; margin-top: 2px; }
+  .verdicts b { display: block; }
+  .verdicts span.why { color: var(--muted); font-size: .95rem; }
+  .sources li { margin-bottom: 6px; word-break: break-word; }
+  .disclaimer { background: #fff4e5; border: 1px solid #f1d3a8; border-radius: 14px; padding: 16px 18px; }
+  footer { padding: 28px 0 48px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+  @media (max-width: 520px) { body { font-size: 16px; } header.hero { padding-top: 36px; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="bulb" aria-hidden="true">💡</span> SPOILCHECK</div>
+    <h1>Power's out.<br>What can you still eat?</h1>
+    <p class="lede">Tell Spoilcheck what food you have, where it's been and when the power went off. It checks the live temperature where you are and sorts every item into <strong>eat now</strong>, <strong>re-boil</strong>, <strong>keep</strong> or <strong>throw away</strong>, each with a deadline you can read off a clock.</p>
+    <a class="cta" href="https://asi1.ai/ai/agent1qwd3803det92fqznn7k4d76l2qxtld4empy6gded0vm45tma9fsm7af6zxh">Chat on ASI:One</a>
+    <span class="cta-note"><a href="https://youtu.be/JMT_QtQh8Tk">Watch the 4:29 demo</a> · <a href="https://asi1.ai/shared-chat/74867562-b0b3-4d96-aa75-e97374d54f42">See an example chat</a> · <a href="https://github.com/Afar88/spoilcheck">Code</a>. Works in plain English, with everyday dishes like jollof, egusi, dal or tortillas.</span>
+    <div class="chips" aria-label="Verdicts">
+      <span class="chip e">EAT NOW</span><span class="chip r">RE-BOIL</span><span class="chip k">KEEP</span><span class="chip t">THROW AWAY</span><span class="chip c">CHECK FIRST</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2>Why it exists</h2>
+      <p>Across much of the world the power goes off often and it's above 30 °C. Every cook ends up making the same call: is the stew still good? The rice from this morning? The chicken in the freezer? Throw away too much and you waste money you can't spare. Keep the wrong thing and someone gets sick. Re-boiling feels like a fix, but some bacterial toxins survive boiling. Spoilcheck puts the official rules from WHO, USDA and the UK Food Standards Agency into one quick answer for the food you actually have.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>How it works</h2>
+      <div class="grid">
+        <div class="card"><span class="step-n">1</span><h3>You describe it</h3><p>"Power went off at 2pm in Lagos. Pot of stew, rice from this morning, raw chicken in the freezer."</p></div>
+        <div class="card"><span class="step-n">2</span><h3>It checks the heat</h3><p>Live temperature for your city. Above 32 °C, food gets 1 hour out of the fridge instead of 2.</p></div>
+        <div class="card"><span class="step-n">3</span><h3>Fixed rules decide</h3><p>Plain, tested rules from official guidance make every call. The AI only reads your message and words the reply.</p></div>
+        <div class="card"><span class="step-n">4</span><h3>You get a plan</h3><p>Each food with a verdict, a deadline and a reason, then what to do in order. Missing a detail? It asks first.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Three real examples</h2>
+      <p style="color:var(--muted)">Sample outputs from the agent at 17:30 local time, using live weather.</p>
+
+      <div class="card scenario">
+        <h3>Lagos power cut, no generator</h3>
+        <div class="msg">"Power went off at 2pm in Lagos. I have a pot of stew, rice from this morning and raw chicken in the freezer." … "The stew was on the stove since 10am and the rice was in the fridge."</div>
+        <ul class="verdicts">
+          <li><span class="chip t">THROW AWAY</span><div><b>Stew</b><span class="why">Out about 7½ hours, past the 2-hour limit. Re-boiling won't remove toxins some bacteria make while food sits warm.</span></div></li>
+          <li><span class="chip k">KEEP until 18:00</span><div><b>Rice (fridge)</b><span class="why">A closed fridge keeps food cold for about 4 hours without power. Keep the door shut.</span></div></li>
+          <li><span class="chip k">KEEP until tomorrow 14:00</span><div><b>Raw chicken (freezer)</b><span class="why">A half-full freezer holds about 24 hours with the door shut (48 if full).</span></div></li>
+        </ul>
+      </div>
+
+      <div class="card scenario">
+        <h3>A baby on formula, Abuja</h3>
+        <div class="msg">"Power went off at 1pm. My baby's formula was made at 4pm, there's pap I made at 3pm on the table and yoghurt in the fridge."</div>
+        <ul class="verdicts">
+          <li><span class="chip t">THROW AWAY</span><div><b>Pap</b><span class="why">Out about 2½ hours in 33 °C+ heat, past the 1-hour limit.</span></div></li>
+          <li><span class="chip e">EAT NOW by 18:00</span><div><b>Formula</b><span class="why">Made-up formula is discarded after 2 hours (WHO). Finish within 1 hour of starting the feed; throw away what's left.</span></div></li>
+          <li><span class="chip e">EAT NOW by 18:00</span><div><b>Yoghurt</b><span class="why">The fridge passed its 4-hour window 30 minutes ago; still inside the 1-hour limit.</span></div></li>
+        </ul>
+        <p style="margin-top:10px;color:var(--muted)">Plan: while the power is off, make each feed fresh with water boiled and cooled to at least 70 °C.</p>
+      </div>
+
+      <div class="card scenario">
+        <h3>A dish it doesn't know, Accra</h3>
+        <div class="msg">"I have some kelewele from 3pm on the table and banku in the fridge. Power went off at noon."</div>
+        <ul class="verdicts">
+          <li><span class="chip t">THROW AWAY</span><div><b>Kelewele (closest match, unsure)</b><span class="why">Treated like a cooked dish. Out 2½ hours, past the 2-hour limit. Spoilcheck says when it's guessing and leans to the lower-risk answer.</span></div></li>
+          <li><span class="chip e">EAT NOW by 18:00</span><div><b>Banku</b><span class="why">The fridge has been warming for 1½ hours; still inside the 2-hour limit.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Who decides: rules, not guesses</h2>
+      <div class="grid">
+        <div class="card"><h3>2 hours, or 1 when it's hot</h3><p>Food out of the fridge: 2 hours; above 32.2 °C (90 °F): 1 hour. USDA FSIS and WHO.</p></div>
+        <div class="card"><h3>Fridge and freezer</h3><p>Closed fridge: about 4 hours. Freezer: about 48 hours full, 24 half full. USDA FSIS.</p></div>
+        <div class="card"><h3>Rice is different</h3><p>Chill cooked rice within about an hour. Left out longer, it's thrown away, not re-boiled. UK FSA, CFS Hong Kong.</p></div>
+        <div class="card"><h3>Extra care</h3><p>Babies, pregnancy, older or sick people: stricter limits. Made-up formula: 2 hours. WHO, CDC.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Sources</h2>
+      <ul class="sources">
+        <li>WHO, Five keys to safer food — <a href="https://www.who.int/publications/i/item/WHO-SDE-PHE-FOS-01.1">who.int</a></li>
+        <li>WHO/FAO, Safe preparation, storage and handling of powdered infant formula — <a href="https://www.who.int/publications/i/item/9789241595414">who.int</a></li>
+        <li>USDA FSIS, "Danger Zone" (40 °F – 140 °F) — <a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/danger-zone-40f-140f">fsis.usda.gov</a></li>
+        <li>USDA FSIS, Keeping Food Safe During an Emergency — <a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/keeping-food-safe-during">fsis.usda.gov</a></li>
+        <li>UK FSA, How to chill, freeze and defrost food safely — <a href="https://www.gov.uk/government/publications/how-to-chill-freeze-and-defrost-food-safely/how-to-chill-freeze-and-defrost-food-safely">gov.uk</a></li>
+        <li>UK FSA, Cooking your food — <a href="https://www.gov.uk/government/publications/cooking-your-food/cooking-your-food">gov.uk</a></li>
+        <li>UK FSA, Home food fact checker (rice) — <a href="https://www.gov.uk/government/publications/home-food-fact-checker/home-food-fact-checker">gov.uk</a></li>
+        <li>CDC, Powdered infant formula in an emergency — <a href="https://www.cdc.gov/infant-feeding-emergencies-toolkit/php/powdered-infant-formula.html">cdc.gov</a></li>
+        <li>CDC, About Staph food poisoning — <a href="https://www.cdc.gov/staph-food-poisoning/about/index.html">cdc.gov</a></li>
+        <li>Centre for Food Safety Hong Kong, Heat-stable toxins — <a href="https://www.cfs.gov.hk/english/multimedia/multimedia_pub/multimedia_pub_fsf_193_01.html">cfs.gov.hk</a></li>
+        <li>Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="disclaimer">
+        <h2 style="margin-top:0">Please read</h2>
+        <p style="margin:0">Spoilcheck gives lower-risk guidance based on general food-safety rules. It is not a guarantee and not medical advice. It can't see, smell or test your food, and your kitchen may be hotter than the city temperature. If food looks, smells or tastes off, throw it away. When in doubt, throw it out. If anyone has severe vomiting, bloody diarrhoea, high fever or signs of dehydration, get medical help.</p>
+      </div>
+      <p style="text-align:center;margin-top:26px"><a class="cta" href="https://asi1.ai/ai/agent1qwd3803det92fqznn7k4d76l2qxtld4empy6gded0vm45tma9fsm7af6zxh">Chat on ASI:One</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Spoilcheck · a Fetch.ai uAgent · rules-based, LLM optional · MIT licence © 2026 Avie · Built with Hark AI assistance.</div>
+</footer>
+</body>
+</html>
