@@ -1,0 +1,7 @@
+# Versions verified to install and pass tests on Python 3.12 (2026-12-14)
+uagents==0.26.1
+uagents-core==0.4.12
+openai==3.68.0
+httpx==0.28.1
+pydantic>=2.6,<3
+python-dotenv>=1.0

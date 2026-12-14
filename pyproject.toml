@@ -1,0 +1,29 @@
+[project]
+name = "spoilcheck"
+version = "0.1.0"
+description = "Power's out. What can you still eat? A Fetch.ai uAgent that sorts food into EAT NOW / RE-BOIL / KEEP / THROW AWAY during power cuts in hot weather."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Avie" }]
+requires-python = ">=3.10"
+dependencies = [
+  "uagents==0.26.1",
+  "uagents-core==0.4.12",
+  "openai==3.68.0",
+  "httpx==0.28.1",
+  "pydantic>=2.6,<3",
+  "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[project.scripts]
+spoilcheck = "spoilcheck.cli:main"
+
+[tool.setuptools]
+packages = ["spoilcheck"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
