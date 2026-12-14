@@ -12,7 +12,7 @@ Spoilcheck is a Fetch.ai uAgent you chat with in ASI:One. Tell it what food you 
 | Agent name | `spoilcheck` |
 | Agent address | `agent1qwd3803det92fqznn7k4d76l2qxtld4empy6gded0vm45tma9fsm7af6zxh` (Agentverse Hosted Agent, runs 24/7) |
 | Agentverse profile | https://agentverse.ai/agents/details/agent1qwd3803det92fqznn7k4d76l2qxtld4empy6gded0vm45tma9fsm7af6zxh/profile |
-| Chat on ASI:One | `TODO_AGENT_URL` |
+| Chat on ASI:One | https://asi1.ai/ai/agent1qwd3803det92fqznn7k4d76l2qxtld4empy6gded0vm45tma9fsm7af6zxh |
 | Built for | Merry Shipmas hackathon: Fetch.ai "Build an AI Agent That Gets Hired" + Nebius "Run it on open models" |
 
 ---

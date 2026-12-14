@@ -164,6 +164,58 @@ def _unknown_name(clause: str) -> str | None:
     return chunk.lower()
 
 
+def _merge_compounds(foods, clause):
+    """Join foods written back to back ("chicken stew", "fish pepper soup") into one dish.
+
+    English puts the dish last, so the merged item takes the last match's key."""
+    merged: list[tuple[int, int, str, str]] = []
+    for start, end, alias, key in foods:
+        if merged and clause[merged[-1][1]:start].strip() == "":
+            ps, _pe, palias, _pkey = merged[-1]
+            merged[-1] = (ps, end, f"{palias} {alias}", key)
+        else:
+            merged.append((start, end, alias, key))
+    return merged
+
+
+_SENTENCE_SPLIT_RE = re.compile(r"[.!?\n]+")
+
+
+def _sentence_storage(sentence: str) -> Storage:
+    """Storage for a whole sentence, only when it names exactly one place."""
+    kinds = set()
+    if _HOT_RE.search(sentence):
+        kinds.add(Storage.HOT)
+    if _FREEZER_RE.search(sentence):
+        kinds.add(Storage.FREEZER)
+    if _FRIDGE_RE.search(sentence) and not re.search(r"out of the (fridge|refrigerator)", sentence, re.IGNORECASE):
+        kinds.add(Storage.FRIDGE)
+    if _ROOM_RE.search(sentence):
+        kinds.add(Storage.ROOM)
+    return kinds.pop() if len(kinds) == 1 else Storage.UNKNOWN
+
+
+_MODIFIER_WORDS = re.compile(r"\b(fresh|raw|cooked|frozen|leftover|some|a|an|the|my|our|of|pot|plate|bowl|pack|packet|bag|cup|bottle|tray|container|i|we|have|got|i've|we've|there|is|are|also)\b", re.IGNORECASE)
+
+
+def _bare_list(sentence: str) -> bool:
+    """True when every list entry before the last is just a food ("rice, stew and eggs in the fridge").
+
+    An entry with its own detail ("rice from this morning") means the place at the end may only
+    belong to the last item, so the sentence-level place is not spread."""
+    parts = [c for _s, _e, c in _clauses(sentence)]
+    if len(parts) < 2:
+        return False
+    for part in parts[:-1]:
+        residue = part
+        for _s, _e, alias, _k in sorted(cat.find_foods(part), key=lambda m: -len(m[2])):
+            residue = re.sub(rf"(?<![a-z]){re.escape(alias)}(?![a-z])", " ", residue, flags=re.IGNORECASE)
+        residue = _MODIFIER_WORDS.sub(" ", residue)
+        if re.search(r"[A-Za-z0-9]", residue):
+            return False
+    return True
+
+
 def parse_message(text: str, now: datetime) -> Situation:
     """Parse one chat message. ``now`` is the user's local time (tz-aware)."""
     situation = Situation()
@@ -196,7 +248,7 @@ def parse_message(text: str, now: datetime) -> Situation:
     for _start, _end, clause in clauses:
         is_outage = bool(_OUTAGE_RE.search(clause)) and not _POWER_BACK_RE.search(clause)
         parsed = parse_time(clause, now)
-        foods = cat.find_foods(clause)
+        foods = _merge_compounds(cat.find_foods(clause), clause)
         if _LISTING_RE.search(clause):
             listing_sentence = True
         if is_outage:
@@ -253,6 +305,16 @@ def parse_message(text: str, now: datetime) -> Situation:
                 item.never_refrigerated = True
                 item.storage = Storage.ROOM
             last_item = item
+
+    # "I have rice, stew and eggs in the fridge": the place at the end of the list covers every item in it.
+    for sentence in _SENTENCE_SPLIT_RE.split(text):
+        storage = _sentence_storage(sentence)
+        if storage == Storage.UNKNOWN or not _bare_list(sentence):
+            continue
+        lowered = sentence.lower()
+        for item in items:
+            if item.storage == Storage.UNKNOWN and re.search(rf"(?<![a-z]){re.escape(item.name.lower())}(?![a-z])", lowered):
+                item.storage = storage
 
     for item in items:
         if item.storage == Storage.FREEZER:

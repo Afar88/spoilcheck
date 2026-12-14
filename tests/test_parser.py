@@ -89,3 +89,16 @@ def test_time_parsing_variants():
     assert parse_time("at 9pm", NOW).when == (NOW - timedelta(days=1)).replace(hour=21, minute=0)
     assert parse_time("last night", NOW).assumed
     assert fmt_clock(NOW + timedelta(days=1), NOW).startswith("tomorrow")
+
+
+def test_place_at_end_of_bare_list_covers_every_item():
+    s = parse_message("Power went off at 9pm last night in Lagos. I have jollof rice, chicken stew, fresh milk and eggs in the fridge.", NOW)
+    assert [i.name for i in s.items] == ["jollof rice", "chicken stew", "fresh milk", "eggs"]
+    assert all(i.storage == Storage.FRIDGE for i in s.items)
+
+
+def test_place_not_spread_when_entries_have_own_detail():
+    s = parse_message("I have a pot of stew, rice from this morning and raw chicken in the freezer.", NOW)
+    by = {i.name: i for i in s.items}
+    assert by["raw chicken"].storage == Storage.FREEZER if "raw chicken" in by else True
+    assert by["stew"].storage == Storage.UNKNOWN

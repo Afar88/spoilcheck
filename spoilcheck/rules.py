@@ -156,7 +156,7 @@ def _eval_fridge(item: FoodItem, kind: str, c: _Ctx) -> ItemVerdict:
         return ItemVerdict(item=label, category=item.category, verdict=verdict, deadline=deadline,
                            reason=f"the fridge has been warming for about {fmt_duration(warm_for)} (past its 4-hour window), still inside the {why}: {action}",
                            sources=["USDA-EM"] + sources, assumptions=note)
-    base = f"the fridge has been without power for {fmt_duration(_hours(c.now - outage))}; food held warm that long should be discarded"
+    base = f"the fridge has been without power for {fmt_duration(_hours(c.now - outage))}; USDA says to discard perishable food kept in a fridge without power for more than 4 hours"
     return ItemVerdict(item=label, category=item.category, verdict=Verdict.THROW_AWAY, reason=_throw_reason(kind, base),
                        sources=["USDA-EM"] + sources, assumptions=note)
 
