@@ -105,3 +105,14 @@ def test_llm_json_validation_and_faithfulness_guard(settings):
     a = assess(parse_message("Egusi on the counter since noon in Lagos", NOW), NOW, weather_at(28))
     assert phrasing_is_faithful(r.text, a)
     assert not phrasing_is_faithful("All good, it's safe to eat!", a)
+
+
+def test_new_full_story_starts_fresh(settings):
+    b = bot(settings)
+    first = b.handle_message(DEMO)
+    second = b.handle_message(
+        "Power went off at 9pm last night in Lagos. I have jollof rice, chicken stew, fresh milk and eggs in the fridge.",
+        first.session,
+    )
+    assert "Was the chicken" not in second.text and "Raw chicken" not in second.text
+    assert second.text.count("THROW AWAY") >= 4

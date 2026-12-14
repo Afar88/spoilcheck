@@ -235,7 +235,12 @@ class Spoilcheck:
                 return Reply(text="Cleared. Tell me what food you have and when the power went off.", card=None, session=None)
             if new.power_back and not new.items:
                 return Reply(text=POWER_BACK_TEXT, card=None, session=None, end_session=True)
-            situation = merge(old, new)
+            if new.outage_text is not None and len(new.items) >= 2:
+                # A full new story (outage + a food list) starts a new check instead of piling onto the last one.
+                situation = new.model_copy(deep=True)
+                situation.location = new.location or location
+            else:
+                situation = merge(old, new)
             if not new.items:
                 _apply_bare_answer(situation, pending, text, now)
                 if pending and _DONT_KNOW_RE.search(text):
