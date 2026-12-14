@@ -7,9 +7,9 @@
 | Project name | Spoilcheck |
 | Tagline | Power's out. What can you still eat? |
 | Demo video URL (3–5 min) | `TODO_DEMO_VIDEO_URL` |
-| Public repo URL | `TODO_REPO_URL` |
-| Agentverse profile URL | `TODO_AGENTVERSE_URL` |
-| Agent address | `TODO_AGENT_ADDRESS` |
+| Public repo URL | https://github.com/Afar88/spoilcheck |
+| Agentverse profile URL | https://agentverse.ai/agents/details/agent1qwd3803det92fqznn7k4d76l2qxtld4empy6gded0vm45tma9fsm7af6zxh/profile |
+| Agent address | `agent1qwd3803det92fqznn7k4d76l2qxtld4empy6gded0vm45tma9fsm7af6zxh` |
 | ASI:One shared chat URL | `TODO_ASI_ONE_CHAT_URL` |
 | Live link (site) | `TODO_SITE_URL` |
 | Tracks | Fetch.ai: Build an AI Agent That Gets Hired · Nebius power-up: Run it on open models |

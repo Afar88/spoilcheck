@@ -10,8 +10,8 @@ Spoilcheck is a Fetch.ai uAgent you chat with in ASI:One. Tell it what food you 
 | | |
 |---|---|
 | Agent name | `spoilcheck` |
-| Agent address | `TODO_AGENT_ADDRESS` (printed on first start; stable when `AGENT_SEED` is set) |
-| Agentverse profile | `TODO_AGENTVERSE_URL` |
+| Agent address | `agent1qwd3803det92fqznn7k4d76l2qxtld4empy6gded0vm45tma9fsm7af6zxh` (Agentverse Hosted Agent, runs 24/7) |
+| Agentverse profile | https://agentverse.ai/agents/details/agent1qwd3803det92fqznn7k4d76l2qxtld4empy6gded0vm45tma9fsm7af6zxh/profile |
 | Chat on ASI:One | `TODO_AGENT_URL` |
 | Built for | Merry Shipmas hackathon: Fetch.ai "Build an AI Agent That Gets Hired" + Nebius "Run it on open models" |
 
@@ -150,6 +150,19 @@ python -m spoilcheck.agent
 ```
 
 On first start the agent prints its address and an Agent Inspector link. Open the link, choose **Connect → Mailbox**, and the agent becomes reachable from Agentverse and ASI:One.
+
+### Deploy as an Agentverse Hosted Agent (what the live agent uses)
+
+The hosted runtime takes a flat set of Python files, so `scripts/build_hosted.py` copies the package into `hosted/` (modules prefixed `sc_`, relative imports rewritten).
+
+```bash
+python scripts/build_hosted.py                 # regenerate hosted/ from spoilcheck/
+export AGENTVERSE_API_KEY=...                  # Agentverse → Profile → API Keys (Hosting: write)
+python scripts/deploy_agentverse.py            # first time: creates the agent, uploads code, starts it
+python scripts/deploy_agentverse.py agent1...  # later: stop, upload new code, start, print latest logs
+```
+
+The live agent runs without `NEBIUS_API_KEY`, so it uses the regex parser and templates. Add the key as an Agentverse agent secret to turn on the Nebius LLM path.
 
 ### Environment variables
 
