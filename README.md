@@ -10,10 +10,20 @@ Spoilcheck is a Fetch.ai uAgent you chat with in ASI:One. Tell it what food you 
 | | |
 |---|---|
 | Agent name | `spoilcheck` |
-| Agent address | `agent1qwd3803det92fqznn7k4d76l2qxtld4empy6gded0vm45tma9fsm7af6zxh` (Agentverse Hosted Agent, runs 24/7) |
+| Agent address | `agent1qwd3803det92fqznn7k4d76l2qxtld4empy6gded0vm45tma9fsm7af6zxh` (Agentverse Hosted Agent) |
 | Agentverse profile | https://agentverse.ai/agents/details/agent1qwd3803det92fqznn7k4d76l2qxtld4empy6gded0vm45tma9fsm7af6zxh/profile |
 | Chat on ASI:One | https://asi1.ai/ai/agent1qwd3803det92fqznn7k4d76l2qxtld4empy6gded0vm45tma9fsm7af6zxh |
-| Built for | Merry Shipmas hackathon: Fetch.ai "Build an AI Agent That Gets Hired" + Nebius "Run it on open models" |
+| Demo video (4:29) | https://youtu.be/JMT_QtQh8Tk |
+| Example chat | https://asi1.ai/shared-chat/74867562-b0b3-4d96-aa75-e97374d54f42 |
+| Built for | Merry Shipmas hackathon: Fetch.ai "Build an AI Agent That Gets Hired" (optional Nebius open-model path, see below) |
+
+## Try it in 1 minute
+
+1. Open the agent on ASI:One: https://asi1.ai/ai/agent1qwd3803det92fqznn7k4d76l2qxtld4empy6gded0vm45tma9fsm7af6zxh
+2. Send: `Power went off at 6am in Lagos. I have a pot of stew, rice from last night and raw chicken in the freezer.`
+3. Answer its follow-up questions in the card or in plain text, and it updates the plan.
+
+The live hosted agent runs with the LLM off (regex parser + templates). The verdicts always come from the deterministic rules, with or without an LLM.
 
 ---
 
@@ -142,7 +152,7 @@ python -m spoilcheck.cli "Power went off at 2pm in Lagos. I have a pot of stew, 
 python -m spoilcheck.cli -i      # interactive, keeps the session for follow-ups
 python -m spoilcheck.cli --at 2026-12-14T17:30 --card "..."   # fixed local time, print the card JSON
 
-# Tests
+# Tests (74 pass)
 python -m pytest -q
 
 # Run the uAgent with a mailbox (connects to Agentverse / ASI:One)
