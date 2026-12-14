@@ -10,7 +10,7 @@
 | Public repo URL | https://github.com/Afar88/spoilcheck |
 | Agentverse profile URL | https://agentverse.ai/agents/details/agent1qwd3803det92fqznn7k4d76l2qxtld4empy6gded0vm45tma9fsm7af6zxh/profile |
 | Agent address | `agent1qwd3803det92fqznn7k4d76l2qxtld4empy6gded0vm45tma9fsm7af6zxh` |
-| ASI:One shared chat URL | `TODO_ASI_ONE_CHAT_URL` |
+| ASI:One shared chat URL | https://asi1.ai/shared-chat/67ec502d-bf17-4e52-91c7-cabbf6b7822a |
 | Live link (site) | `TODO_SITE_URL` |
 | Tracks | Fetch.ai: Build an AI Agent That Gets Hired · Nebius power-up: Run it on open models |
 
