@@ -4,165 +4,408 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spoilcheck · Power's out. What can you still eat?</title>
-<meta name="description" content="Spoilcheck is an AI agent on ASI:One that sorts your food into EAT NOW, RE-BOIL, KEEP or THROW AWAY with deadlines during power cuts in hot weather.">
+<meta name="description" content="Spoilcheck is a Fetch.ai uAgent on ASI:One for hot places with power cuts. It sorts your food into EAT NOW, RE-BOIL, KEEP or THROW AWAY, each with a clock-time deadline and a reason.">
+<meta property="og:title" content="Spoilcheck · Power's out. What can you still eat?">
+<meta property="og:description" content="A food-safety agent for hot places where the power keeps going off. Chat with it on ASI:One.">
+<meta name="theme-color" content="#1f3d2b">
 <style>
-  :root {
-    --bg: #fbf6ee; --card: #ffffff; --ink: #2b211a; --muted: #6f6257; --line: #eadfce;
-    --accent: #c4501b; --accent-ink: #ffffff;
-    --throw: #c62828; --reboil: #e07b00; --eat: #b8860b; --keep: #2e7d32; --check: #4a5bbf;
+  :root{
+    --cream:#fff8ec; --paper:#ffffff; --ink:#1d2a22; --muted:#5d6a60; --line:#e9dfcb;
+    --leaf:#1f3d2b; --leaf-2:#2f6b45; --tomato:#d9452b; --pepper:#f2b134; --chili:#b3261e;
+    --throw:#c62828; --reboil:#d9730d; --eat:#a8770a; --keep:#2e7d32; --check:#4a5bbf;
+    --r:18px;
   }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-  a { color: var(--accent); }
-  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
-  header.hero { padding: 56px 0 40px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .02em; color: var(--muted); }
-  .bulb { width: 34px; height: 34px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; color: #ffd27a; font-size: 18px; }
-  h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); line-height: 1.08; margin: 18px 0 14px; }
-  .lede { font-size: 1.15rem; color: var(--muted); max-width: 640px; }
-  .cta { display: inline-block; margin-top: 22px; background: var(--accent); color: var(--accent-ink); padding: 14px 22px; border-radius: 12px; font-weight: 700; text-decoration: none; }
-  .cta:hover { filter: brightness(1.06); }
-  .cta-note { display: block; margin-top: 10px; font-size: .9rem; color: var(--muted); }
-  section { padding: 34px 0; border-top: 1px solid var(--line); }
-  h2 { font-size: 1.55rem; margin: 0 0 14px; }
-  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
-  .step-n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 8px; }
-  .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
-  .card p { margin: 0; color: var(--muted); }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  .chip { font-size: .8rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; color: #fff; }
-  .t { background: var(--throw); } .r { background: var(--reboil); } .e { background: var(--eat); } .k { background: var(--keep); } .c { background: var(--check); }
-  .scenario { margin-bottom: 18px; }
-  .msg { background: #f3e8d8; border-radius: 14px 14px 14px 4px; padding: 12px 14px; font-style: italic; margin: 8px 0 12px; }
-  .verdicts { list-style: none; padding: 0; margin: 0; }
-  .verdicts li { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; padding: 9px 0; border-bottom: 1px dashed var(--line); }
-  .verdicts li:last-child { border-bottom: 0; }
-  .verdicts .chip { white-space: nowrap; margin-top: 2px; }
-  .verdicts b { display: block; }
-  .verdicts span.why { color: var(--muted); font-size: .95rem; }
-  .sources li { margin-bottom: 6px; word-break: break-word; }
-  .disclaimer { background: #fff4e5; border: 1px solid #f1d3a8; border-radius: 14px; padding: 16px 18px; }
-  footer { padding: 28px 0 48px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
-  @media (max-width: 520px) { body { font-size: 16px; } header.hero { padding-top: 36px; } }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  a{color:var(--leaf-2);text-underline-offset:3px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  .serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif}
+  h1,h2,h3{line-height:1.15;margin:0}
+  h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:clamp(1.7rem,5vw,2.4rem);letter-spacing:-.01em;margin-bottom:12px}
+  .kicker{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--tomato);margin-bottom:10px}
+  .sub{color:var(--muted);max-width:640px;margin:0 0 22px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:5;background:rgba(31,61,43,.96);color:#fff}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.06em;color:#fff;text-decoration:none}
+  .logo i{width:28px;height:28px;border-radius:50% 50% 50% 8px;background:var(--tomato);display:grid;place-items:center;font-style:normal;font-size:15px;box-shadow:inset -4px -4px 0 rgba(0,0,0,.12)}
+  nav .links{display:flex;gap:18px;font-size:.92rem}
+  nav .links a{color:#d9eadf;text-decoration:none}
+  nav .links a:hover{color:#fff}
+  @media(max-width:640px){nav .links .hide-sm{display:none}}
+
+  /* hero */
+  .hero{background:var(--leaf);color:#fff;position:relative;overflow:hidden;padding:44px 0 56px}
+  .hero:before{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:var(--tomato);opacity:.9}
+  .hero:after{content:"";position:absolute;right:120px;top:150px;width:110px;height:110px;border-radius:50%;background:var(--pepper);opacity:.95}
+  .hero .wrap{position:relative;z-index:1;display:grid;gap:34px}
+  @media(min-width:900px){.hero .wrap{grid-template-columns:1.05fr .95fr;align-items:center}.hero{padding:72px 0 84px}}
+  .badge{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:999px;font-size:.82rem;color:#e7f2ea}
+  .badge b{color:var(--pepper)}
+  .hero h1{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:clamp(2.5rem,10vw,4.4rem);letter-spacing:-.02em;margin:18px 0 12px;font-weight:700}
+  .hero h1 em{font-style:normal;color:var(--pepper)}
+  .pitch{font-size:clamp(1.1rem,3.6vw,1.3rem);font-weight:600;color:#fff;margin:0 0 10px}
+  .lede{color:#cfe1d5;margin:0 0 24px;max-width:560px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:14px;font-weight:800;text-decoration:none;font-size:1rem}
+  .btn-primary{background:var(--pepper);color:var(--leaf);box-shadow:0 6px 0 #c98d17}
+  .btn-primary:active{transform:translateY(3px);box-shadow:0 3px 0 #c98d17}
+  .btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
+  .btn-ghost:hover{border-color:#fff}
+  @media(max-width:480px){.btns .btn{flex:1 1 100%}}
+  .minor{margin-top:16px;font-size:.92rem;color:#cfe1d5}
+  .minor a{color:#fff}
+
+  /* chat preview */
+  .phone{background:var(--cream);color:var(--ink);border-radius:26px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.3);border:6px solid #12261a;max-width:460px;width:100%;justify-self:center}
+  .phone .bar{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted);margin-bottom:10px}
+  .phone .bar .dot{width:8px;height:8px;border-radius:50%;background:var(--keep)}
+  .bubble{border-radius:16px;padding:10px 13px;font-size:.92rem;margin-bottom:10px}
+  .bubble.me{background:var(--leaf-2);color:#fff;margin-left:28px;border-bottom-right-radius:4px}
+  .bubble.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;margin-right:6px}
+  .bubble.bot .meta{font-size:.76rem;color:var(--muted);margin-bottom:6px}
+  .v{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;padding:6px 0;border-top:1px dashed var(--line);font-size:.86rem}
+  .v:first-of-type{border-top:0}
+  .chip{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.03em;padding:3px 8px;border-radius:999px;color:#fff;white-space:nowrap}
+  .t{background:var(--throw)}.r{background:var(--reboil)}.e{background:var(--eat)}.k{background:var(--keep)}.c{background:var(--check)}
+  .v .chip{justify-self:start}
+  @media(max-width:520px){.v{grid-template-columns:1fr;gap:4px}}
+  @media(max-width:899px){.hero:after{display:none}.hero:before{width:240px;height:240px;right:-110px;top:-90px;opacity:.75}}
+  .phone .cap{font-size:.75rem;color:var(--muted);margin:4px 2px 0}
+
+  section{padding:56px 0}
+  @media(min-width:900px){section{padding:80px 0}}
+
+  /* verdict strip */
+  .strip{background:#fff;border-bottom:1px solid var(--line)}
+  .strip .wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding-top:22px;padding-bottom:22px}
+  @media(min-width:760px){.strip .wrap{grid-template-columns:repeat(5,1fr)}}
+  .vb{border-radius:14px;padding:12px;background:var(--cream);border:1px solid var(--line)}
+  .vb .chip{font-size:.72rem}
+  .vb p{margin:6px 0 0;font-size:.85rem;color:var(--muted)}
+
+  /* problem */
+  .problem{display:grid;gap:26px}
+  @media(min-width:860px){.problem{grid-template-columns:1fr 1fr;align-items:start}}
+  .quote{background:var(--tomato);color:#fff;border-radius:var(--r);padding:24px;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:1.25rem;line-height:1.4}
+  .quote small{display:block;margin-top:12px;font-family:system-ui,-apple-system,sans-serif;font-size:.85rem;opacity:.85}
+  .who{list-style:none;padding:0;margin:16px 0 0}
+  .who li{padding:10px 0 10px 30px;position:relative;border-top:1px solid var(--line)}
+  .who li:before{content:"";position:absolute;left:4px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--leaf-2)}
+
+  /* steps */
+  .steps{display:grid;gap:16px;counter-reset:s}
+  @media(min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative}
+  .step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--leaf);color:var(--pepper);font-weight:800;font-size:1.1rem;margin-bottom:14px}
+  .step h3{font-size:1.12rem;margin-bottom:6px}
+  .step p{margin:0;color:var(--muted)}
+  .guard{margin-top:16px;background:#eef6f0;border:1px solid #cfe4d6;border-radius:var(--r);padding:16px 18px;font-size:.95rem}
+
+  /* examples */
+  .bg-white{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .examples{display:grid;gap:16px}
+  @media(min-width:900px){.examples{grid-template-columns:repeat(3,1fr)}}
+  .ex{background:var(--cream);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column}
+  .ex h3{font-size:1.05rem}
+  .ex .place{font-size:.8rem;color:var(--muted);margin:2px 0 10px}
+  .ex .msg{background:var(--leaf-2);color:#fff;border-radius:14px 14px 4px 14px;padding:10px 12px;font-size:.9rem;margin-bottom:12px}
+  .ex ul{list-style:none;margin:0;padding:0}
+  .ex li{padding:9px 0;border-top:1px dashed var(--line);font-size:.9rem}
+  .ex li:first-child{border-top:0}
+  .ex li b{display:block;margin:4px 0 2px}
+  .ex li span:not(.chip){color:var(--muted)}
+  .ex .note{margin-top:auto;padding-top:10px;font-size:.85rem;color:var(--muted)}
+
+  /* rules */
+  .rules{display:grid;gap:12px;grid-template-columns:1fr}
+  @media(min-width:640px){.rules{grid-template-columns:1fr 1fr}}
+  @media(min-width:960px){.rules{grid-template-columns:repeat(4,1fr)}}
+  .rule{background:#fff;border:1px solid var(--line);border-left:6px solid var(--tomato);border-radius:14px;padding:16px}
+  .rule .num{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:1.6rem;font-weight:700;color:var(--leaf)}
+  .rule p{margin:4px 0 0;font-size:.9rem;color:var(--muted)}
+  details{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  summary{cursor:pointer;font-weight:700}
+  .sources{margin:12px 0 0;padding-left:18px;font-size:.92rem}
+  .sources li{margin-bottom:6px;word-break:break-word}
+
+  /* tech */
+  .tech{display:grid;gap:12px;grid-template-columns:1fr}
+  @media(min-width:700px){.tech{grid-template-columns:1fr 1fr}}
+  .tk{display:flex;gap:14px;align-items:flex-start;background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .tk .ic{flex:0 0 38px;height:38px;border-radius:10px;background:var(--leaf);color:var(--pepper);display:grid;place-items:center;font-weight:800;font-size:.85rem}
+  .tk h3{font-size:1rem;margin-bottom:2px}
+  .tk p{margin:0;font-size:.9rem;color:var(--muted)}
+
+  /* judges */
+  .judges{background:var(--leaf);color:#fff}
+  .judges h2{color:#fff}
+  .judges .sub{color:#cfe1d5}
+  .jgrid{display:grid;gap:16px}
+  @media(min-width:880px){.jgrid{grid-template-columns:1.1fr .9fr}}
+  .jcard{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:var(--r);padding:20px}
+  .jcard h3{font-size:1.05rem;margin-bottom:10px;color:var(--pepper)}
+  .kv{display:grid;grid-template-columns:1fr;gap:2px;padding:10px 0;border-top:1px solid rgba(255,255,255,.12)}
+  .kv:first-of-type{border-top:0}
+  @media(min-width:560px){.kv{grid-template-columns:150px 1fr;gap:12px}}
+  .kv dt{font-size:.82rem;color:#a9c7b3;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+  .kv dd{margin:0;word-break:break-word}
+  .kv a{color:#fff}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:rgba(0,0,0,.06);padding:2px 6px;border-radius:6px;word-break:break-all}
+  .judges code{background:rgba(255,255,255,.12)}
+  .try{counter-reset:t;list-style:none;padding:0;margin:0}
+  .try li{counter-increment:t;position:relative;padding:0 0 14px 40px}
+  .try li:before{content:counter(t);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--pepper);color:var(--leaf);font-weight:800;display:grid;place-items:center;font-size:.9rem}
+  .try .say{display:block;margin-top:6px;background:rgba(255,255,255,.1);border-radius:10px;padding:10px 12px;font-size:.9rem}
+  .honest{font-size:.9rem;color:#cfe1d5;margin:6px 0 0}
+
+  /* disclaimer + footer */
+  .disclaimer{background:#fff4e0;border:2px solid var(--pepper);border-radius:var(--r);padding:22px}
+  .disclaimer h2{font-size:1.5rem}
+  .disclaimer ul{margin:8px 0 0;padding-left:20px}
+  .disclaimer li{margin-bottom:6px}
+  .final{text-align:center;padding-top:36px}
+  footer{background:#12261a;color:#a9c7b3;padding:34px 0 44px;font-size:.9rem}
+  footer .wrap{display:grid;gap:14px}
+  @media(min-width:760px){footer .wrap{grid-template-columns:1fr auto;align-items:center}}
+  footer a{color:#fff}
+  footer .fl{display:flex;flex-wrap:wrap;gap:14px}
 </style>
 </head>
 <body>
-<header class="hero">
+
+<nav aria-label="Main">
   <div class="wrap">
-    <div class="brand"><span class="bulb" aria-hidden="true">💡</span> SPOILCHECK</div>
-    <h1>Power's out.<br>What can you still eat?</h1>
-    <p class="lede">Tell Spoilcheck what food you have, where it's been and when the power went off. It checks the live temperature where you are and sorts every item into <strong>eat now</strong>, <strong>re-boil</strong>, <strong>keep</strong> or <strong>throw away</strong>, each with a deadline you can read off a clock.</p>
-    <a class="cta" href="https://asi1.ai/ai/agent1qwd3803det92fqznn7k4d76l2qxtld4empy6gded0vm45tma9fsm7af6zxh">Chat on ASI:One</a>
-    <span class="cta-note"><a href="https://youtu.be/JMT_QtQh8Tk">Watch the 4:29 demo</a> · <a href="https://asi1.ai/shared-chat/74867562-b0b3-4d96-aa75-e97374d54f42">See an example chat</a> · <a href="https://github.com/Afar88/spoilcheck">Code</a>. Works in plain English, with everyday dishes like jollof, egusi, dal or tortillas.</span>
-    <div class="chips" aria-label="Verdicts">
-      <span class="chip e">EAT NOW</span><span class="chip r">RE-BOIL</span><span class="chip k">KEEP</span><span class="chip t">THROW AWAY</span><span class="chip c">CHECK FIRST</span>
+    <a class="logo" href="#top"><i aria-hidden="true">🍅</i>SPOILCHECK</a>
+    <div class="links">
+      <a class="hide-sm" href="#how">How it works</a>
+      <a class="hide-sm" href="#examples">Examples</a>
+      <a href="#judges">For judges</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="badge">Fetch.ai uAgent · <b>live on ASI:One</b></span>
+      <h1>Power's out.<br><em>What can you still eat?</em></h1>
+      <p class="pitch">A food-safety agent for hot places where the power keeps going off.</p>
+      <p class="lede">Tell Spoilcheck what food you have, where it's been and when the power went. It checks the live temperature where you are and sorts every item into eat now, re-boil, keep or throw away, each with a clock-time deadline and a one-line reason.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="https://asi1.ai/ai/agent1qwd3803det92fqznn7k4d76l2qxtld4empy6gded0vm45tma9fsm7af6zxh">Try the agent →</a>
+        <a class="btn btn-ghost" href="https://github.com/Afar88/spoilcheck">GitHub</a>
+      </div>
+      <p class="minor"><a href="https://youtu.be/JMT_QtQh8Tk">Watch the 4:29 demo</a> · <a href="https://asi1.ai/shared-chat/74867562-b0b3-4d96-aa75-e97374d54f42">See an example chat</a></p>
+    </div>
+
+    <div class="phone" role="img" aria-label="Example Spoilcheck reply for a Lagos power cut">
+      <div class="bar"><span class="dot"></span> spoilcheck · ASI:One</div>
+      <div class="bubble me">Power went off at 2pm in Lagos. Pot of stew, rice from this morning, raw chicken in the freezer.</div>
+      <div class="bubble me">The stew was on the stove since 10am and the rice was in the fridge.</div>
+      <div class="bubble bot">
+        <div class="meta">Lagos, Nigeria · 28 °C now (Open-Meteo) · checked 17:30</div>
+        <div class="v"><span class="chip t">THROW AWAY</span><span><b>Stew</b> · out about 7 h 30 min, past the 2-hour limit.</span></div>
+        <div class="v"><span class="chip k">KEEP until 18:00</span><span><b>Rice</b> · a closed fridge keeps food cold about 4 hours.</span></div>
+        <div class="v"><span class="chip k">KEEP until tomorrow 14:00</span><span><b>Raw chicken</b> · half-full freezer, about 24 hours.</span></div>
+      </div>
+      <p class="cap">Shortened from a sample CLI output in the repo's docs.</p>
     </div>
   </div>
 </header>
 
+<div class="strip" aria-label="Verdicts">
+  <div class="wrap">
+    <div class="vb"><span class="chip e">EAT NOW</span><p>Use it before the deadline.</p></div>
+    <div class="vb"><span class="chip r">RE-BOIL</span><p>Bring it back to a boil first.</p></div>
+    <div class="vb"><span class="chip k">KEEP</span><p>Hold it until the time shown.</p></div>
+    <div class="vb"><span class="chip t">THROW AWAY</span><p>Past the limit. Let it go.</p></div>
+    <div class="vb"><span class="chip c">CHECK FIRST</span><p>A key fact is missing, so it asks.</p></div>
+  </div>
+</div>
+
 <main>
-  <section>
-    <div class="wrap">
-      <h2>Why it exists</h2>
-      <p>Across much of the world the power goes off often and it's above 30 °C. Every cook ends up making the same call: is the stew still good? The rice from this morning? The chicken in the freezer? Throw away too much and you waste money you can't spare. Keep the wrong thing and someone gets sick. Re-boiling feels like a fix, but some bacterial toxins survive boiling. Spoilcheck puts the official rules from WHO, USDA and the UK Food Standards Agency into one quick answer for the food you actually have.</p>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2>How it works</h2>
-      <div class="grid">
-        <div class="card"><span class="step-n">1</span><h3>You describe it</h3><p>"Power went off at 2pm in Lagos. Pot of stew, rice from this morning, raw chicken in the freezer."</p></div>
-        <div class="card"><span class="step-n">2</span><h3>It checks the heat</h3><p>Live temperature for your city. Above 32 °C, food gets 1 hour out of the fridge instead of 2.</p></div>
-        <div class="card"><span class="step-n">3</span><h3>Fixed rules decide</h3><p>Plain, tested rules from official guidance make every call. The AI only reads your message and words the reply.</p></div>
-        <div class="card"><span class="step-n">4</span><h3>You get a plan</h3><p>Each food with a verdict, a deadline and a reason, then what to do in order. Missing a detail? It asks first.</p></div>
+  <section id="problem">
+    <div class="wrap problem">
+      <div>
+        <span class="kicker">The problem</span>
+        <h2>Heat plus power cuts turn leftovers into a daily gamble.</h2>
+        <p>In much of the world the power goes off often and the air is above 30 °C. Cooks in Lagos, Accra, Karachi or Dhaka make the same call several times a week: what can still be eaten, what needs re-boiling, and what has to go?</p>
+        <p>Official advice exists, but it's spread across WHO, USDA and UK FSA pages, written in Fahrenheit for houses with steady power, and doesn't say what to do with egusi soup or jollof rice. People either throw away food they can't afford to lose, or eat food that makes the family sick. Re-boiling feels like a fix, but some bacterial toxins survive boiling.</p>
       </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2>Three real examples</h2>
-      <p style="color:var(--muted)">Sample outputs from the agent at 17:30 local time, using live weather.</p>
-
-      <div class="card scenario">
-        <h3>Lagos power cut, no generator</h3>
-        <div class="msg">"Power went off at 2pm in Lagos. I have a pot of stew, rice from this morning and raw chicken in the freezer." … "The stew was on the stove since 10am and the rice was in the fridge."</div>
-        <ul class="verdicts">
-          <li><span class="chip t">THROW AWAY</span><div><b>Stew</b><span class="why">Out about 7½ hours, past the 2-hour limit. Re-boiling won't remove toxins some bacteria make while food sits warm.</span></div></li>
-          <li><span class="chip k">KEEP until 18:00</span><div><b>Rice (fridge)</b><span class="why">A closed fridge keeps food cold for about 4 hours without power. Keep the door shut.</span></div></li>
-          <li><span class="chip k">KEEP until tomorrow 14:00</span><div><b>Raw chicken (freezer)</b><span class="why">A half-full freezer holds about 24 hours with the door shut (48 if full).</span></div></li>
-        </ul>
-      </div>
-
-      <div class="card scenario">
-        <h3>A baby on formula, Abuja</h3>
-        <div class="msg">"Power went off at 1pm. My baby's formula was made at 4pm, there's pap I made at 3pm on the table and yoghurt in the fridge."</div>
-        <ul class="verdicts">
-          <li><span class="chip t">THROW AWAY</span><div><b>Pap</b><span class="why">Out about 2½ hours in 33 °C+ heat, past the 1-hour limit.</span></div></li>
-          <li><span class="chip e">EAT NOW by 18:00</span><div><b>Formula</b><span class="why">Made-up formula is discarded after 2 hours (WHO). Finish within 1 hour of starting the feed; throw away what's left.</span></div></li>
-          <li><span class="chip e">EAT NOW by 18:00</span><div><b>Yoghurt</b><span class="why">The fridge passed its 4-hour window 30 minutes ago; still inside the 1-hour limit.</span></div></li>
-        </ul>
-        <p style="margin-top:10px;color:var(--muted)">Plan: while the power is off, make each feed fresh with water boiled and cooled to at least 70 °C.</p>
-      </div>
-
-      <div class="card scenario">
-        <h3>A dish it doesn't know, Accra</h3>
-        <div class="msg">"I have some kelewele from 3pm on the table and banku in the fridge. Power went off at noon."</div>
-        <ul class="verdicts">
-          <li><span class="chip t">THROW AWAY</span><div><b>Kelewele (closest match, unsure)</b><span class="why">Treated like a cooked dish. Out 2½ hours, past the 2-hour limit. Spoilcheck says when it's guessing and leans to the lower-risk answer.</span></div></li>
-          <li><span class="chip e">EAT NOW by 18:00</span><div><b>Banku</b><span class="why">The fridge has been warming for 1½ hours; still inside the 2-hour limit.</span></div></li>
+      <div>
+        <div class="quote">"The light went at 2 pm. There's a pot of stew on the stove, rice from this morning and chicken in the freezer."<small>The everyday question Spoilcheck answers</small></div>
+        <ul class="who" aria-label="Who it's for">
+          <li>Home cooks and parents in hot places with power cuts and no reliable fridge or generator.</li>
+          <li>Small food sellers and caterers who hold food without steady cold storage.</li>
+          <li>Anyone feeding someone more at risk: a baby on formula, someone pregnant, an older relative, someone sick.</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section>
+  <section id="how" class="bg-white">
     <div class="wrap">
-      <h2>Who decides: rules, not guesses</h2>
-      <div class="grid">
-        <div class="card"><h3>2 hours, or 1 when it's hot</h3><p>Food out of the fridge: 2 hours; above 32.2 °C (90 °F): 1 hour. USDA FSIS and WHO.</p></div>
-        <div class="card"><h3>Fridge and freezer</h3><p>Closed fridge: about 4 hours. Freezer: about 48 hours full, 24 half full. USDA FSIS.</p></div>
-        <div class="card"><h3>Rice is different</h3><p>Chill cooked rice within about an hour. Left out longer, it's thrown away, not re-boiled. UK FSA, CFS Hong Kong.</p></div>
-        <div class="card"><h3>Extra care</h3><p>Babies, pregnancy, older or sick people: stricter limits. Made-up formula: 2 hours. WHO, CDC.</p></div>
+      <span class="kicker">How it works</span>
+      <h2>Three steps, plain English in, a plan out.</h2>
+      <p class="sub">Works with everyday dishes like jollof, egusi, dal or tortillas.</p>
+      <div class="steps">
+        <div class="step"><h3>You describe it</h3><p>In your own words: what food, where it's been, when the power went, and your city. Missing a detail? It asks with a quick-answer card.</p></div>
+        <div class="step"><h3>It checks the heat</h3><p>Live temperature and local time for your city from Open-Meteo. Above 32 °C, food gets 1 hour out of the fridge instead of 2. If the weather lookup fails, it assumes the hot rule and says so.</p></div>
+        <div class="step"><h3>Fixed rules decide, you get a plan</h3><p>A deterministic, unit-tested rules engine built on WHO, USDA FSIS and UK FSA limits gives each item a verdict, a deadline and a reason, then a short plan in order.</p></div>
+      </div>
+      <div class="guard"><strong>The AI never decides what's kept or thrown away.</strong> The live agent runs with the LLM off (regex parser + templates). When the optional LLM path is on, it only reads the message and may rephrase the reply; a rewrite that changes any verdict or deadline, or says "safe", is discarded.</div>
+    </div>
+  </section>
+
+  <section id="examples">
+    <div class="wrap">
+      <span class="kicker">Example checks</span>
+      <h2>Three real runs.</h2>
+      <p class="sub">Sample outputs captured from the local CLI at 17:30 local time with live weather. Full outputs are in the <a href="https://github.com/Afar88/spoilcheck/blob/main/docs/sample-outputs.md">repo docs</a>.</p>
+      <div class="examples">
+        <article class="ex">
+          <h3>Power cut, no generator</h3>
+          <div class="place">Lagos · 28 °C</div>
+          <div class="msg">"Power went off at 2pm in Lagos. I have a pot of stew, rice from this morning and raw chicken in the freezer." … "The stew was on the stove since 10am and the rice was in the fridge."</div>
+          <ul>
+            <li><span class="chip t">THROW AWAY</span><b>Stew</b><span>Out about 7 h 30 min, past the 2-hour limit. Re-boiling won't remove toxins some bacteria make while food sits warm.</span></li>
+            <li><span class="chip k">KEEP until 18:00</span><b>Rice (fridge)</b><span>A closed fridge keeps food cold for about 4 hours without power. Keep the door shut.</span></li>
+            <li><span class="chip k">KEEP until tomorrow 14:00</span><b>Raw chicken (freezer)</b><span>Assuming half full, a freezer holds about 24 hours (48 if full) with the door shut.</span></li>
+          </ul>
+          <p class="note">First reply asked where the stew and rice were (CHECK FIRST), then updated the plan.</p>
+        </article>
+        <article class="ex">
+          <h3>A baby on formula</h3>
+          <div class="place">Abuja</div>
+          <div class="msg">"Power went off at 1pm in Abuja. My baby's formula was made at 4pm, there's pap I made at 3pm on the table and yoghurt in the fridge."</div>
+          <ul>
+            <li><span class="chip t">THROW AWAY</span><b>Pap</b><span>Out about 2 h 30 min, past the 1-hour limit because it's above 32 °C.</span></li>
+            <li><span class="chip e">EAT NOW by 18:00</span><b>Formula</b><span>Feed it before the 2-hour mark and finish within 1 hour of starting; throw away what's left.</span></li>
+            <li><span class="chip e">EAT NOW by 18:00</span><b>Yoghurt</b><span>The fridge passed its 4-hour window about 30 min ago; still inside the 1-hour limit.</span></li>
+          </ul>
+          <p class="note">Someone vulnerable is eating, so it used the stricter limits.</p>
+        </article>
+        <article class="ex">
+          <h3>A dish it doesn't know</h3>
+          <div class="place">Accra · 28 °C</div>
+          <div class="msg">"I have some kelewele from 3pm on the table and banku in the fridge. Power went off at noon in Accra."</div>
+          <ul>
+            <li><span class="chip t">THROW AWAY</span><b>Kelewele (closest match, unsure)</b><span>Out about 2 h 30 min, past the 2-hour limit for food out of the fridge.</span></li>
+            <li><span class="chip e">EAT NOW by 18:00</span><b>Banku</b><span>The fridge has been warming about 1 h 30 min; still inside the 2-hour limit.</span></li>
+          </ul>
+          <p class="note">For food it doesn't know well, it uses the closest food type and leans to the lower-risk choice.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <section>
+  <section id="rules" class="bg-white">
     <div class="wrap">
-      <h2>Sources</h2>
-      <ul class="sources">
-        <li>WHO, Five keys to safer food — <a href="https://www.who.int/publications/i/item/WHO-SDE-PHE-FOS-01.1">who.int</a></li>
-        <li>WHO/FAO, Safe preparation, storage and handling of powdered infant formula — <a href="https://www.who.int/publications/i/item/9789241595414">who.int</a></li>
-        <li>USDA FSIS, "Danger Zone" (40 °F – 140 °F) — <a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/danger-zone-40f-140f">fsis.usda.gov</a></li>
-        <li>USDA FSIS, Keeping Food Safe During an Emergency — <a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/keeping-food-safe-during">fsis.usda.gov</a></li>
-        <li>UK FSA, How to chill, freeze and defrost food safely — <a href="https://www.gov.uk/government/publications/how-to-chill-freeze-and-defrost-food-safely/how-to-chill-freeze-and-defrost-food-safely">gov.uk</a></li>
-        <li>UK FSA, Cooking your food — <a href="https://www.gov.uk/government/publications/cooking-your-food/cooking-your-food">gov.uk</a></li>
-        <li>UK FSA, Home food fact checker (rice) — <a href="https://www.gov.uk/government/publications/home-food-fact-checker/home-food-fact-checker">gov.uk</a></li>
-        <li>CDC, Powdered infant formula in an emergency — <a href="https://www.cdc.gov/infant-feeding-emergencies-toolkit/php/powdered-infant-formula.html">cdc.gov</a></li>
-        <li>CDC, About Staph food poisoning — <a href="https://www.cdc.gov/staph-food-poisoning/about/index.html">cdc.gov</a></li>
-        <li>Centre for Food Safety Hong Kong, Heat-stable toxins — <a href="https://www.cfs.gov.hk/english/multimedia/multimedia_pub/multimedia_pub_fsf_193_01.html">cfs.gov.hk</a></li>
-        <li>Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0)</li>
-      </ul>
+      <span class="kicker">The rules</span>
+      <h2>Every number has a source.</h2>
+      <p class="sub">Every limit lives in <a href="https://github.com/Afar88/spoilcheck/blob/main/spoilcheck/guidance.py">guidance.py</a> with the exact sentence it comes from.</p>
+      <div class="rules">
+        <div class="rule"><div class="num">2 h · 1 h</div><p>Food out of the fridge: 2 hours; above 32.2 °C (90 °F): 1 hour. USDA FSIS, WHO.</p></div>
+        <div class="rule"><div class="num">4 h · 24/48 h</div><p>Closed fridge without power: about 4 hours. Freezer: about 24 h half full, 48 h full. USDA FSIS.</p></div>
+        <div class="rule"><div class="num">Rice</div><p>Chill cooked rice within about an hour. Left out too long: THROW AWAY, not re-boil. UK FSA, CFS Hong Kong, CDC.</p></div>
+        <div class="rule"><div class="num">Formula</div><p>Made-up infant formula: discard after 2 hours. Stricter limits for babies, pregnancy, older or sick people. WHO/FAO, CDC.</p></div>
+      </div>
+      <details>
+        <summary>Sources (fetched and read 2026-12-14)</summary>
+        <ul class="sources">
+          <li>WHO, Five keys to safer food — <a href="https://www.who.int/publications/i/item/WHO-SDE-PHE-FOS-01.1">who.int</a></li>
+          <li>WHO/FAO, Safe preparation, storage and handling of powdered infant formula — <a href="https://www.who.int/publications/i/item/9789241595414">who.int</a></li>
+          <li>USDA FSIS, "Danger Zone" (40 °F – 140 °F) — <a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/danger-zone-40f-140f">fsis.usda.gov</a></li>
+          <li>USDA FSIS, Keeping Food Safe During an Emergency — <a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/keeping-food-safe-during">fsis.usda.gov</a></li>
+          <li>UK FSA, How to chill, freeze and defrost food safely — <a href="https://www.gov.uk/government/publications/how-to-chill-freeze-and-defrost-food-safely/how-to-chill-freeze-and-defrost-food-safely">gov.uk</a></li>
+          <li>UK FSA, Cooking your food — <a href="https://www.gov.uk/government/publications/cooking-your-food/cooking-your-food">gov.uk</a></li>
+          <li>UK FSA, Home food fact checker (rice) — <a href="https://www.gov.uk/government/publications/home-food-fact-checker/home-food-fact-checker">gov.uk</a></li>
+          <li>CDC, Powdered infant formula in an emergency — <a href="https://www.cdc.gov/infant-feeding-emergencies-toolkit/php/powdered-infant-formula.html">cdc.gov</a></li>
+          <li>CDC, About Staph food poisoning — <a href="https://www.cdc.gov/staph-food-poisoning/about/index.html">cdc.gov</a></li>
+          <li>Centre for Food Safety Hong Kong, Heat-stable toxins — <a href="https://www.cfs.gov.hk/english/multimedia/multimedia_pub/multimedia_pub_fsf_193_01.html">cfs.gov.hk</a></li>
+          <li>Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0)</li>
+        </ul>
+      </details>
     </div>
   </section>
 
-  <section>
+  <section id="tech">
+    <div class="wrap">
+      <span class="kicker">Tech</span>
+      <h2>What it's built with.</h2>
+      <div class="tech">
+        <div class="tk"><span class="ic">uA</span><div><h3>Fetch.ai uAgents + Agent Chat Protocol</h3><p>uagents 0.26.1, running as an Agentverse Hosted Agent, reachable in ASI:One. Session memory per sender, so "it was in the fridge" updates the plan.</p></div></div>
+        <div class="tk"><span class="ic">▦</span><div><h3>ASI:One Interactive Cards</h3><p>A quick-answer form for missing facts and a final plan card, with plain text always included.</p></div></div>
+        <div class="tk"><span class="ic">°C</span><div><h3>Open-Meteo</h3><p>Geocoding and hourly forecast (no key) for local time and temperature, with a hot-weather fallback.</p></div></div>
+        <div class="tk"><span class="ic">✓</span><div><h3>Deterministic rules in Python</h3><p>No LLM, no network in the rules engine. Covered by pytest tests for rules, parser, weather, chat handler and uAgent handler.</p></div></div>
+        <div class="tk"><span class="ic">LL</span><div><h3>Optional Nebius open-model path</h3><p>Llama 3.3 70B Instruct on Nebius Token Factory can parse and rephrase when a key is set. Off on the live agent.</p></div></div>
+        <div class="tk"><span class="ic">H</span><div><h3>Built with Hark AI assistance</h3><p>Code, docs and site drafted with Hark; reviewed by the author. MIT licence.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="judges" class="judges">
+    <div class="wrap">
+      <span class="kicker" style="color:var(--pepper)">For judges</span>
+      <h2>Everything you need in one place.</h2>
+      <p class="sub">Merry Shipmas hackathon · Fetch.ai: "Build an AI Agent That Gets Hired".</p>
+      <div class="jgrid">
+        <div class="jcard">
+          <h3>Links</h3>
+          <dl style="margin:0">
+            <div class="kv"><dt>Chat on ASI:One</dt><dd><a href="https://asi1.ai/ai/agent1qwd3803det92fqznn7k4d76l2qxtld4empy6gded0vm45tma9fsm7af6zxh">asi1.ai/ai/agent1qwd3…zxh</a></dd></div>
+            <div class="kv"><dt>Agentverse</dt><dd><a href="https://agentverse.ai/agents/details/agent1qwd3803det92fqznn7k4d76l2qxtld4empy6gded0vm45tma9fsm7af6zxh/profile">Agent profile</a></dd></div>
+            <div class="kv"><dt>Agent address</dt><dd><code>agent1qwd3803det92fqznn7k4d76l2qxtld4empy6gded0vm45tma9fsm7af6zxh</code></dd></div>
+            <div class="kv"><dt>Demo video</dt><dd><a href="https://youtu.be/JMT_QtQh8Tk">youtu.be/JMT_QtQh8Tk</a> (4:29)</dd></div>
+            <div class="kv"><dt>Example chat</dt><dd><a href="https://asi1.ai/shared-chat/74867562-b0b3-4d96-aa75-e97374d54f42">ASI:One shared chat</a></dd></div>
+            <div class="kv"><dt>Code</dt><dd><a href="https://github.com/Afar88/spoilcheck">github.com/Afar88/spoilcheck</a></dd></div>
+          </dl>
+        </div>
+        <div class="jcard">
+          <h3>Try it in 1 minute</h3>
+          <ol class="try">
+            <li>Open the agent on <a style="color:#fff" href="https://asi1.ai/ai/agent1qwd3803det92fqznn7k4d76l2qxtld4empy6gded0vm45tma9fsm7af6zxh">ASI:One</a>.</li>
+            <li>Send:<span class="say">Power went off at 6am in Lagos. I have a pot of stew, rice from last night and raw chicken in the freezer.</span></li>
+            <li>Answer its follow-up questions in the card or in plain text, and it updates the plan.</li>
+          </ol>
+          <p class="honest">The live hosted agent runs with the LLM off (regex parser + templates). The verdicts always come from the deterministic rules, with or without an LLM.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="limits">
     <div class="wrap">
       <div class="disclaimer">
-        <h2 style="margin-top:0">Please read</h2>
-        <p style="margin:0">Spoilcheck gives lower-risk guidance based on general food-safety rules. It is not a guarantee and not medical advice. It can't see, smell or test your food, and your kitchen may be hotter than the city temperature. If food looks, smells or tastes off, throw it away. When in doubt, throw it out. If anyone has severe vomiting, bloody diarrhoea, high fever or signs of dehydration, get medical help.</p>
+        <h2>Please read</h2>
+        <p style="margin:0">Spoilcheck gives <strong>lower-risk guidance based on general rules</strong>, not a guarantee and not medical advice. It says "lower risk", never "safe".</p>
+        <ul>
+          <li>It can't see, smell or test your food. When in doubt, throw it out.</li>
+          <li>If food looks, smells or tastes off, throw it away even if it's inside its deadline.</li>
+          <li>The air temperature is for your city, not your kitchen, which is often hotter.</li>
+          <li>It doesn't cover chemical hazards, allergies, mould on dry goods, home canning, breast milk storage, or food from flooded areas.</li>
+          <li>If anyone has severe vomiting, bloody diarrhoea, high fever or signs of dehydration, get medical help.</li>
+        </ul>
       </div>
-      <p style="text-align:center;margin-top:26px"><a class="cta" href="https://asi1.ai/ai/agent1qwd3803det92fqznn7k4d76l2qxtld4empy6gded0vm45tma9fsm7af6zxh">Chat on ASI:One</a></p>
+      <div class="final">
+        <a class="btn btn-primary" href="https://asi1.ai/ai/agent1qwd3803det92fqznn7k4d76l2qxtld4empy6gded0vm45tma9fsm7af6zxh">Try the agent →</a>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">Spoilcheck · a Fetch.ai uAgent · rules-based, LLM optional · MIT licence © 2026 Avie · Built with Hark AI assistance.</div>
+  <div class="wrap">
+    <div>Spoilcheck · a Fetch.ai uAgent · rules-based, LLM optional · MIT licence © 2026 Avie · Built with Hark AI assistance.</div>
+    <div class="fl">
+      <a href="https://asi1.ai/ai/agent1qwd3803det92fqznn7k4d76l2qxtld4empy6gded0vm45tma9fsm7af6zxh">Agent</a>
+      <a href="https://youtu.be/JMT_QtQh8Tk">Demo</a>
+      <a href="https://github.com/Afar88/spoilcheck">GitHub</a>
+    </div>
+  </div>
 </footer>
 </body>
 </html>
