@@ -207,7 +207,6 @@ spoilcheck/
   timeparse.py   "2pm", "this morning", "3 hours ago" → local datetimes
   cli.py         local end-to-end runner
 tests/           pytest: rules, parser, weather (mocked HTTP), chat handler, uAgent handler
-site/index.html  one-page site
 docs/            sample CLI outputs for the demo scenarios
 ```
 
